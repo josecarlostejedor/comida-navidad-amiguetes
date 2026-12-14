@@ -1,0 +1,11 @@
+{
+  "name": "comida-navidad-amiguetes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Confirmación y elección de menú para la comida de Navidad de los Amiguetes de Benavente",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
