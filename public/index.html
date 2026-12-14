@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comida de Navidad · Amiguetes de Benavente</title>
+  <meta name="description" content="Confirma tu asistencia a la comida de Navidad de los Amiguetes de Benavente en Las Cubas Grill (La Bañeza)." />
+  <meta property="og:title" content="Comida de Navidad · Amiguetes de Benavente" />
+  <meta property="og:description" content="27 de diciembre · 15:00 h · Las Cubas Grill, La Bañeza. ¡Confirma y elige tu menú!" />
+  <meta property="og:image" content="/img/gatoamiguetes.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="nieve" aria-hidden="true"></div>
+
+  <header class="barra">
+    <button class="marca" data-ir="inicio" type="button">✦ Amiguetes de Benavente</button>
+    <button class="btn-informe" data-ir="informe" type="button">📋 Informe del grupo</button>
+  </header>
+
+  <ol class="pasos" id="pasos" aria-label="Progreso" hidden>
+    <li data-paso="menu">Elige tu menú</li>
+    <li data-paso="resumen">Resumen</li>
+  </ol>
+
+  <main>
+    <!-- ================= INICIO ================= -->
+    <section class="pantalla activa" id="inicio">
+      <div class="tarjeta portada">
+        <p class="guirnalda" aria-hidden="true">✦ ❄ ✦ ❄ ✦</p>
+        <p class="script">Un año más…</p>
+        <h1><span class="oro" data-cfg="grupo"></span></h1>
+        <figure class="foto-gatos">
+          <img src="img/gatoamiguetes.jpg" alt="Dos gatitos abrazados con el lema de los Amiguetes de Benavente" />
+        </figure>
+        <p class="texto-portada">
+          …vamos a intentar vernos y sentarnos a la mesa para, alrededor de una buena comida,
+          poder vernos y desearnos unas <strong>felices fiestas</strong>.
+        </p>
+        <p class="texto-portada suave">
+          Ya sabemos que no todos podemos estar, por mil razones, pero los que podamos… ¡vamos a quedar!
+        </p>
+        <div class="cita">
+          <div class="cita-dato"><span class="cita-ico">📅</span><span data-cfg="fecha"></span></div>
+          <div class="cita-dato"><span class="cita-ico">🕒</span><span data-cfg="hora"></span></div>
+          <div class="cita-dato"><span class="cita-ico">📍</span><span><span data-cfg="restaurante"></span> · La Bañeza</span></div>
+        </div>
+        <p class="texto-portada">Dinos si vas a poder venir y, si vienes, elige tu menú.</p>
+        <div class="aviso-reserva" role="note">
+          <p class="ar-titulo">🔔 Muy importante</p>
+          <p>Para poder reservar, <strong>necesitamos tu confirmación como muy tarde el <span data-cfg="fechaLimite"></span></strong>.</p>
+          <p>El restaurante nos pide <strong>pagar por adelantado el <span data-cfg="anticipo"></span> del menú en el momento de hacer la reserva</strong>. ¡Muchas gracias por tu comprensión!</p>
+        </div>
+        <button class="btn btn-oro grande" data-ir="registro" type="button">Confirmar asistencia</button>
+      </div>
+    </section>
+
+    <!-- ================= REGISTRO ================= -->
+    <section class="pantalla" id="registro">
+      <div class="tarjeta estrecha">
+        <h2>¿Quién eres?</h2>
+        <p class="sub">Escribe tu nombre y tus apellidos e indica si podrás venir.</p>
+        <form id="form-registro" novalidate>
+          <label>Nombre
+            <input type="text" id="nombre" autocomplete="given-name" maxlength="40" required />
+          </label>
+          <label>Apellidos
+            <input type="text" id="apellidos" autocomplete="family-name" maxlength="60" required />
+          </label>
+          <fieldset class="asistencia">
+            <legend>¿Podrás venir el <span data-cfg="fechaCorta"></span>?</legend>
+            <label class="opcion-asis si"><input type="radio" name="asiste" value="si" /><span>🎉 ¡Sí, allí estaré!</span></label>
+            <label class="opcion-asis no"><input type="radio" name="asiste" value="no" /><span>😿 No podré ir</span></label>
+          </fieldset>
+          <p class="error" id="error-registro" role="alert"></p>
+          <div class="acciones">
+            <button class="btn btn-linea" data-ir="inicio" type="button">← Volver</button>
+            <button class="btn btn-oro" type="submit">Continuar →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= NO ASISTE ================= -->
+    <section class="pantalla" id="noasiste">
+      <div class="tarjeta estrecha centro">
+        <svg class="estrellas" viewBox="0 0 400 220" role="img" aria-label="Estrellas navideñas doradas">
+          <defs>
+            <radialGradient id="cielo" cx="50%" cy="40%" r="70%">
+              <stop offset="0" stop-color="#1d3557" />
+              <stop offset="1" stop-color="#0b1424" />
+            </radialGradient>
+            <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f7e7a1" />
+              <stop offset=".5" stop-color="#d4af37" />
+              <stop offset="1" stop-color="#9c7a1c" />
+            </linearGradient>
+            <filter id="brillo"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+            <symbol id="estrella5" viewBox="-1 -1 2 2"><polygon points="0,-1 .2245,-.309 .951,-.309 .363,.118 .588,.809 0,.382 -.588,.809 -.363,.118 -.951,-.309 -.2245,-.309" /></symbol>
+            <symbol id="destello" viewBox="-1 -1 2 2"><path d="M0-1 Q.08-.08 1 0 Q.08 .08 0 1 Q-.08 .08 -1 0 Q-.08-.08 0-1Z" /></symbol>
+          </defs>
+          <rect width="400" height="220" rx="18" fill="url(#cielo)" />
+          <g fill="#fff" opacity=".7">
+            <circle cx="40" cy="30" r="1.2" /><circle cx="90" cy="70" r="1" /><circle cx="140" cy="25" r="1.4" />
+            <circle cx="260" cy="40" r="1" /><circle cx="330" cy="22" r="1.3" /><circle cx="370" cy="80" r="1" />
+            <circle cx="60" cy="150" r="1" /><circle cx="350" cy="160" r="1.2" /><circle cx="300" cy="190" r="1" />
+            <circle cx="110" cy="195" r="1.3" /><circle cx="230" cy="15" r="1" /><circle cx="20" cy="95" r="1" />
+          </g>
+          <g fill="url(#oro)" filter="url(#brillo)">
+            <use href="#destello" x="168" y="38" width="64" height="64" class="tintineo t1" />
+            <use href="#estrella5" x="70" y="88" width="34" height="34" class="tintineo t2" />
+            <use href="#estrella5" x="296" y="80" width="40" height="40" class="tintineo t3" />
+            <use href="#destello" x="120" y="130" width="22" height="22" class="tintineo t3" />
+            <use href="#destello" x="268" y="140" width="26" height="26" class="tintineo t1" />
+            <use href="#estrella5" x="190" y="150" width="20" height="20" class="tintineo t2" />
+            <use href="#destello" x="345" y="40" width="16" height="16" class="tintineo t2" />
+            <use href="#destello" x="40" y="45" width="18" height="18" class="tintineo t1" />
+          </g>
+          <text x="200" y="208" text-anchor="middle" fill="#f7e7a1" font-family="Great Vibes, cursive" font-size="22">Feliz Navidad</text>
+        </svg>
+        <h2>¡Qué pena, <span class="nombre-usuario"></span>!</h2>
+        <p class="texto-portada">
+          Es una auténtica lástima que este año no te podamos ver. No obstante,
+          <strong>nos acordaremos de ti durante la comida</strong> y brindaremos a tu salud.
+        </p>
+        <p class="script grande-script">Feliz Navidad y Próspero Año Nuevo</p>
+        <p class="sub" id="estado-no"></p>
+        <div class="acciones centro">
+          <button class="btn btn-linea" data-ir="registro" type="button">Me he equivocado</button>
+          <button class="btn btn-oro" data-ir="restaurante" type="button">Ver el restaurante</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ELIGE TU MENÚ ================= -->
+    <section class="pantalla" id="menu">
+      <div class="tarjeta ancha">
+        <p class="script">¡Bienvenido a la mesa, <span class="nombre-usuario"></span>!</p>
+        <h2>Elige tu menú</h2>
+        <p class="sub">Las Cubas nos ofrece cinco menús de grupo con <strong>precio cerrado por persona</strong>. Elige el que más te apetezca.</p>
+        <p class="aviso-reserva corto">🔔 Recuerda: confirma como muy tarde el <strong><span data-cfg="fechaLimite"></span></strong> · al reservar se paga por adelantado el <strong><span data-cfg="anticipo"></span></strong> del menú.</p>
+        <div class="menus" id="carta-menus"></div>
+        <div class="incluye" id="incluye"></div>
+        <label class="bloque">¿Alguna alergia o comentario para el restaurante?
+          <textarea id="comentario" maxlength="200" rows="2" placeholder="Opcional"></textarea>
+        </label>
+        <div class="pie-fijo">
+          <span id="sel-menu">Ningún menú elegido</span>
+          <div class="acciones">
+            <button class="btn btn-linea" data-ir="registro" type="button">← Volver</button>
+            <button class="btn btn-oro" id="btn-a-resumen" type="button" disabled>Ver mi resumen →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESUMEN ================= -->
+    <section class="pantalla" id="resumen">
+      <div class="tarjeta estrecha">
+        <h2>Tu menú, <span class="nombre-usuario"></span></h2>
+        <p class="sub">Revisa tu elección y confírmala para que quede apuntada en el informe del grupo.</p>
+        <table class="tabla-resumen" id="tabla-resumen"></table>
+        <p class="nota">
+          Precio <strong>cerrado por persona</strong>. Incluye postre, café, vino, agua y gaseosa.
+        </p>
+        <div class="aviso-reserva" role="note">
+          <p class="ar-titulo">🔔 No te olvides, por favor</p>
+          <p>Confirma tu menú como muy tarde el <strong><span data-cfg="fechaLimite"></span></strong>.</p>
+          <p>Al hacer la reserva hay que <strong>pagar por adelantado el <span data-cfg="anticipo"></span></strong> del menú<span id="anticipo-importe"></span>. ¡Gracias!</p>
+        </div>
+        <p class="error" id="error-resumen" role="alert"></p>
+        <div class="acciones">
+          <button class="btn btn-linea" data-ir="menu" type="button">← Cambiar de menú</button>
+          <button class="btn btn-oro" id="btn-confirmar" type="button">✔ Confirmar mi menú</button>
+        </div>
+        <div class="confirmado" id="confirmado" hidden>
+          <p class="script">¡Apuntado!</p>
+          <p>Tu menú ya está en el informe del grupo. Descarga tu informe individual en PDF:</p>
+          <div class="acciones centro">
+            <button class="btn btn-oro" id="btn-pdf-individual" type="button">⬇ Descargar mi informe (PDF)</button>
+            <button class="btn btn-linea" data-ir="informe" type="button">Ver informe del grupo</button>
+          </div>
+          <div class="acciones centro">
+            <button class="btn btn-verde" data-ir="restaurante" type="button">Información del restaurante →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESTAURANTE ================= -->
+    <section class="pantalla" id="restaurante">
+      <div class="tarjeta">
+        <h2 class="titulo-meson">Información del Mesón Las Cubas</h2>
+        <img class="img-ancha" src="img/presentacioncubas.jpg" alt="Comedor y cocina de Las Cubas Grill" />
+        <div class="datos-rest">
+          <div>
+            <h3>📍 Dirección</h3>
+            <p><span data-cfg="direccion"></span><br /><span data-cfg="localidad"></span></p>
+            <a class="btn btn-linea peque" id="enlace-mapa" target="_blank" rel="noopener">Abrir en el mapa</a>
+          </div>
+          <div>
+            <h3>📞 Teléfono</h3>
+            <p><a id="enlace-tel" class="tel"></a></p>
+            <h3>🗓 Nuestra cita</h3>
+            <p><span data-cfg="fecha"></span> · <span data-cfg="hora"></span></p>
+          </div>
+        </div>
+        <h3 class="cat">Lo que dicen sus clientes</h3>
+        <img class="img-ancha" src="img/opinionrestaurante.jpg" alt="Opiniones de clientes de Las Cubas Grill" />
+        <div class="acciones">
+          <button class="btn btn-linea" data-ir="informe" type="button">Informe del grupo</button>
+          <button class="btn btn-oro" data-ir="despedida" type="button">Terminar →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DESPEDIDA ================= -->
+    <section class="pantalla" id="despedida">
+      <div class="tarjeta estrecha centro">
+        <p class="guirnalda" aria-hidden="true">✦ ❄ ✦ ❄ ✦</p>
+        <p class="script grande-script">¡Gracias, <span class="nombre-usuario"></span>!</p>
+        <p class="texto-portada">
+          Ya está todo apuntado. Que estas fiestas vengan llenas de salud, risas y buenos ratos,
+          y que el año nuevo nos siga juntando alrededor de una buena mesa.
+        </p>
+        <img class="gatos-peque" src="img/gatoamiguetes.jpg" alt="Gatitos de los Amiguetes de Benavente" />
+        <p class="texto-portada"><strong>Feliz Navidad y Próspero Año Nuevo</strong><br /><span class="oro" data-cfg="grupo"></span></p>
+        <div class="acciones centro">
+          <button class="btn btn-linea" data-ir="inicio" type="button">Volver al inicio</button>
+          <button class="btn btn-oro" data-ir="informe" type="button">Ver informe del grupo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INFORME DEL GRUPO ================= -->
+    <section class="pantalla" id="informe">
+      <div class="tarjeta">
+        <h2>Informe del grupo</h2>
+        <p class="sub">Se actualiza a medida que cada amiguete confirma. <button class="enlace" id="btn-recargar" type="button">↻ Actualizar</button></p>
+        <p class="aviso" id="aviso-persistencia" hidden>⚠ Base de datos no configurada: las respuestas no se guardan de forma permanente. Mira el README (paso «Base de datos»).</p>
+        <div id="contenido-informe"><p class="sub">Cargando…</p></div>
+        <div class="acciones">
+          <button class="btn btn-linea" data-ir="inicio" type="button">← Inicio</button>
+          <button class="btn btn-oro" id="btn-pdf-grupo" type="button">⬇ Descargar informe del grupo (PDF)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span data-cfg="grupo"></span> · <span data-cfg="titulo"></span> · Hecho con cariño 🎄
+  </footer>
+
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jspdf.plugin.autotable.min.js"></script>
+  <script src="config.js"></script>
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
